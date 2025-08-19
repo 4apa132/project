@@ -14,9 +14,10 @@ public class RepositoryTicketJob implements RepositoryTicket {
     public boolean create(Ticket ticket) throws ClassNotFoundException, SQLException {
         Connection conn;
         conn = AbstractConnection.get();
-        PreparedStatement stmt = conn.prepareStatement("INSERT INTO ticket(idUser,idFilm) VALUES (?,?)");
+        PreparedStatement stmt = conn.prepareStatement("INSERT INTO ticket(idUser,idTimeTable,place) VALUES (?,?,?)");
         stmt.setInt(1,ticket.getIdUser());
         stmt.setInt(2,ticket.getIdTimeTable());
+        stmt.setInt(3,ticket.getPlace());
         stmt.execute();
         return true;
     }
@@ -25,27 +26,32 @@ public class RepositoryTicketJob implements RepositoryTicket {
     public Ticket read(int id) throws SQLException, ClassNotFoundException {
         Connection conn;
         conn = AbstractConnection.get();
-        PreparedStatement stmt = conn.prepareStatement("SELECT FROM ticket WHERE id=?");
+        PreparedStatement stmt = conn.prepareStatement("SELECT * FROM ticket WHERE id=?");
+        stmt.setInt(1,id);
         int idUser;
-        int idFilm;
+        int idTimeTable;
         int place;
         stmt.execute();
         ResultSet rs = stmt.getResultSet();
-        idUser = rs.getInt("idUser");
-        idFilm = rs.getInt("idFilm");
-        place = rs.getInt("place");
-        Ticket ticket = new Ticket(id, idUser, idFilm,place);
-        return ticket;
+        while (rs.next()) {
+            idUser = rs.getInt("idUser");
+            idTimeTable = rs.getInt("idTimeTable");
+            place = rs.getInt("place");
+            Ticket ticket = new Ticket(id, idUser, idTimeTable, place);
+            return ticket;
+        }
+        return null;
     }
 
     @Override
     public Ticket update(Ticket ticket, int id) throws SQLException, ClassNotFoundException {
         Connection conn;
         conn = AbstractConnection.get();
-        PreparedStatement stmt = conn.prepareStatement("UPDATE ticket SET idUser=?, idFilm=? WHERE id=?");
-        stmt.setInt(3, id);
+        PreparedStatement stmt = conn.prepareStatement("UPDATE ticket SET idUser=?, idTimeTable=?, place=? WHERE id=?");
+        stmt.setInt(4, id);
         stmt.setInt(1,ticket.getIdUser());
         stmt.setInt(2,ticket.getIdTimeTable());
+        stmt.setInt(3,ticket.getPlace());
         stmt.execute();
 
         return ticket;
@@ -68,7 +74,7 @@ public class RepositoryTicketJob implements RepositoryTicket {
         PreparedStatement stmt = conn.prepareStatement("SELECT * FROM ticket");
         int id;
         int idUser;
-        int idFilm;
+        int idTimeTable;
         int place;
         List<Ticket> tickets = new ArrayList<>();
         stmt.execute();
@@ -76,9 +82,9 @@ public class RepositoryTicketJob implements RepositoryTicket {
         while (rs.next()) {
             id = rs.getInt("id");
             idUser = rs.getInt("idUser");
-            idFilm = rs.getInt("idFilm");
+            idTimeTable = rs.getInt("idTimeTable");
             place = rs.getInt("place");
-            Ticket ticket = new Ticket(id, idUser, idFilm, place);
+            Ticket ticket = new Ticket(id, idUser, idTimeTable, place);
             tickets.add(ticket);
         }
         return tickets;
@@ -112,16 +118,16 @@ public class RepositoryTicketJob implements RepositoryTicket {
         PreparedStatement stmt = conn.prepareStatement("SELECT * FROM ticket WHERE idUser=?");
         stmt.setInt(1,idUser);
         int id;
-        int idFilm;
+        int idTimeTable;
         int place;
         List<Ticket> tickets = new ArrayList<>();
         stmt.execute();
         ResultSet rs = stmt.getResultSet();
         while (rs.next()) {
-            idFilm = rs.getInt("idFilm");
+            idTimeTable = rs.getInt("idTimeTable");
             id = rs.getInt("id");
             place = rs.getInt("place");
-            Ticket ticket = new Ticket(id, idUser, idFilm, place);
+            Ticket ticket = new Ticket(id, idUser, idTimeTable, place);
             tickets.add(ticket);
         }
         return tickets;

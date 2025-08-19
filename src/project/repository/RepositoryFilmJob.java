@@ -44,7 +44,7 @@ public class RepositoryFilmJob implements RepositoryFilm {
         Connection conn;
         conn = AbstractConnection.get();
         PreparedStatement stmt = conn.prepareStatement("UPDATE Films SET name=? WHERE id=?");
-        stmt.setInt(3, id);
+        stmt.setInt(2, id);
         stmt.setString(1,film.getName());
         stmt.execute();
         return film;

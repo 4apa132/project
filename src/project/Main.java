@@ -1,5 +1,6 @@
 package project;
 
+import project.bin.User;
 import project.repository.*;
 import project.service.*;
 import project.view.View;

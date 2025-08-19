@@ -19,10 +19,10 @@ public class RepositoryTimeTableJob implements RepositoryTimeTable{
     public boolean create(TimeTable timeTable) throws ClassNotFoundException, SQLException {
         Connection conn;
         conn = AbstractConnection.get();
-        PreparedStatement stmt = conn.prepareStatement("INSERT INTO TimeTable(id,idFilm,dateTime) VALUES (?,?,?,?)");
+        PreparedStatement stmt = conn.prepareStatement("INSERT INTO TimeTable(id,idFilm,dateTime) VALUES (?,?,?)");
         stmt.setInt(1, timeTable.getId());
         stmt.setInt(2, timeTable.getIdFilm());
-        stmt.setString(4, getDateTimeToString(timeTable.getDateTime()));
+        stmt.setString(3, getDateTimeToString(timeTable.getDateTime()));
         stmt.execute();
         return false;
     }

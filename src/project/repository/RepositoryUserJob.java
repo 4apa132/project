@@ -37,6 +37,7 @@ public class RepositoryUserJob implements RepositoryUser {
         String login;
         String password;
         int userLvl;
+        stmt.execute();
         ResultSet rs = stmt.getResultSet();
         while (rs.next()) {
             login = rs.getString("login");
@@ -55,7 +56,7 @@ public class RepositoryUserJob implements RepositoryUser {
         Connection conn;
         conn = AbstractConnection.get();
         PreparedStatement stmt = conn.prepareStatement("UPDATE Users SET login=?,password=?,userLvl=? WHERE id=?");
-        stmt.setInt(5, id);
+        stmt.setInt(4, id);
         stmt.setString(1, user.getLogin());
         stmt.setString(2, user.getPassword());
         stmt.setInt(3, user.getUserLvl());
@@ -84,6 +85,7 @@ public class RepositoryUserJob implements RepositoryUser {
         int id;
         int userLvl;
         List<User> users = new ArrayList<>();
+        stmt.execute();
         ResultSet rs = stmt.getResultSet();
         while (rs.next()) {
             id = rs.getInt("id");
@@ -121,11 +123,11 @@ public class RepositoryUserJob implements RepositoryUser {
     public boolean searchUser(String login) throws SQLException, ClassNotFoundException {
         Connection conn;
         conn = AbstractConnection.get();
-        PreparedStatement stmt = conn.prepareStatement("SELECT * FROM Users  WHERE login=? AND password=?");
+        PreparedStatement stmt = conn.prepareStatement("SELECT * FROM Users WHERE login=?");
         stmt.setString(1, login);
         stmt.execute();
         ResultSet rs = stmt.getResultSet();
-        if (rs.equals(null)) {
+        if (rs==null) {
             return false;
         }
         return true;
